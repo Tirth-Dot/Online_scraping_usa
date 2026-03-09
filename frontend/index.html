@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Compare - US Wholesale Price Comparison</title>
+    <meta name="description" content="Compare wholesale product prices across 23 US supplier websites instantly">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <h1>Quick Compare</h1>
+                </div>
+                <p class="tagline">Compare wholesale prices across 23 US supplier websites</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search for products... (e.g., vitamin C, plastic bags, essential oils)"
+                        autocomplete="off">
+                    <button id="searchBtn" class="btn-primary">
+                        <span class="btn-icon">🔍</span>
+                        Compare Prices
+                    </button>
+                </div>
+
+                <div class="search-options">
+                    <div class="option-group">
+                        <label
+                            style="color: var(--text-muted); display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                            <input type="checkbox" id="headfulCheckbox"> Show Browser
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state hidden">
+            <div class="loader-container">
+                <div class="loader"></div>
+                <p class="loading-text">Searching across all platforms...</p>
+                <p class="loading-sub">This may take 60-120 seconds as we search 23 platforms</p>
+                <div class="platform-status" id="platformStatus">
+                    <span class="status-item spinning">🔄 WebstaurantStore</span>
+                    <span class="status-item spinning">🔄 Amazon</span>
+                    <span class="status-item spinning">🔄 Home Depot</span>
+                    <span class="status-item spinning">🔄 Uline</span>
+                    <span class="status-item spinning">🔄 Grainger</span>
+                    <span class="status-item spinning">🔄 +18 more</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="container">
+                <!-- Summary Cards -->
+                <div class="summary-cards" id="summaryCards"></div>
+
+                <!-- Errors if any -->
+                <div id="errorsContainer" class="errors-container hidden"></div>
+
+                <!-- Comparison Groups -->
+                <div id="comparisonsSection" class="comparisons-section hidden">
+                    <h2>🔄 Price Comparisons</h2>
+                    <p class="section-desc">Same or similar products found across multiple platforms</p>
+                    <div class="comparisons-list" id="comparisonsList"></div>
+                </div>
+
+                <!-- All Results Table -->
+                <div class="all-results-section">
+                    <h2>📦 All Products</h2>
+                    <div class="filter-tabs" id="filterTabs">
+                        <button class="tab active" data-platform="all">All</button>
+                        <!-- Tabs will be populated dynamically based on results -->
+                    </div>
+                    <div class="results-grid" id="resultsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error State -->
+        <div id="errorState" class="error-state hidden">
+            <div class="error-icon">⚠️</div>
+            <p id="errorMessage">Something went wrong. Please try again.</p>
+            <button id="retryBtn" class="btn-secondary">Retry</button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>Quick Compare © 2026 | Made with ❤️</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
